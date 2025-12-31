@@ -1,0 +1,11 @@
+{
+  "display" : "fullscreen",
+  "icons" : [ {
+    "sizes" : "180x180",
+    "src" : "./icon.png"
+  } ],
+  "name" : "Super_Alfonso",
+  "scope" : ".",
+  "short_name" : "Super_Alfonso",
+  "start_url" : "./index.html?utm_source=h5sdk_shortcut"
+}

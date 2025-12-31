@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Parkour Hero</title>
+    <meta
+      name="viewport"
+      content="width=device-width,user-scalable=no,initial-scale=1, minimum-scale=1,maximum-scale=1"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- force webkit on 360 -->
+    <meta name="renderer" content="webkit" />
+    <meta name="force-rendering" content="webkit" />
+    <!-- force edge on IE -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <!-- force full screen on some browser -->
+    <meta name="full-screen" content="yes" />
+    <meta name="x5-fullscreen" content="true" />
+    <meta name="360-fullscreen" content="true" />
+
+    <!-- force screen orientation on some browser -->
+    <meta name="screen-orientation" content="auto" />
+    <meta name="x5-orientation" content="auto" />
+
+    <!--fix fireball/issues/3568 -->
+    <!--<meta name="browsermode" content="application">-->
+    <meta name="x5-page-mode" content="app" />
+
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+
+  <body>
+    <!-- <script src="./games/sdk/AdsSDK.js"></script>
+    <script>
+		const h5_sdk = new AdsSDK({
+          adClient:'ca-pub-9019520406888888',//modify to your pub-id
+          adTest:true,   // close test model
+	  });   
+	 </script> -->
+    <canvas
+      id="GameCanvas"
+      oncontextmenu="event.preventDefault()"
+      tabindex="0"
+    ></canvas>
+
+    <!-- Polyfills bundle. -->
+    <script src="src/polyfills.bundle.js" charset="utf-8"></script>
+    <script>
+      if (!Object.entries) {
+        Object.entries = function (obj) {
+          var ownProps = Object.keys(obj),
+            i = ownProps.length,
+            resArray = new Array(i); // preallocate the Array
+          while (i--) resArray[i] = [ownProps[i], obj[ownProps[i]]];
+
+          return resArray;
+        };
+      }
+    </script>
+    <script type="text/javascript">
+     /* console.error =
+        console.log =
+        console.info =
+        console.warn =
+          function () {};
+    */
+    </script>
+
+    <!-- SystemJS support. -->
+    <script src="src/system.bundle.js" charset="utf-8"></script>
+
+    <!-- Manifest file. -->
+    <script src="src/settings.js" charset="utf-8"></script>
+
+    <!-- Contains window.boot() which bootstrap the logic. -->
+    <script src="main.js" charset="utf-8"></script>
+    
+   <script>
+        function showAd1(){
+            console.log("game.html  show Interstitial ad.");
+            window.parent.postMessage({ "type": 1 }, '*');
+        }
+        function showAd2(){
+            console.log("game.html  show video ad.");
+            window.parent.postMessage({ "type": 2 }, '*');
+        }
+        function loadComplete(){
+            console.log("game.html  loadComplete, postmessage.");
+            window.parent.postMessage({ "type": 3 }, '*');
+        }
+  </script>    
+  </body>
+</html>
